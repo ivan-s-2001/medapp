@@ -1,178 +1,39 @@
 import 'react-native-reanimated';
-import { FC, useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
-import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
-import dayjs from 'dayjs';
+import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { QueryClientProvider } from '@tanstack/react-query';
-import { useDrizzleStudio } from 'expo-drizzle-studio-plugin';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
-import * as Sentry from '@sentry/react-native';
-import { isRunningInExpoGo } from 'expo';
+import { useUnistyles } from 'react-native-unistyles';
 
-import migrations from '../../drizzle/migrations';
-
-import { db, dbConnection } from '@/db';
-import i18n from '@/locale/i18n';
-import { useUser, UserProvider } from '@/hooks/use-user';
-import { queryClient } from '@/queries';
-import { SyncProvider } from '@/hooks/use-sync';
+import '@/locale/i18n';
 import { Stack } from '@/navigators/stack';
 import { useScreen } from '@/hooks/use-screen';
-import { NotificationsProvider } from '@/hooks/use-notifications';
-import Actions from '@/components/overlays/actions';
-import RestInput from '@/components/overlays/rest';
-import { RunningWorkoutProvider } from '@/hooks/use-running-workout';
-import { AnalyticsProvider } from '@/hooks/use-analytics';
-import { AnalyticsTracker } from '@/analytics/tracker';
-import { useHealthImporter } from '@/hooks/use-health-importer';
-import { PendingStoreReviewCoordinator } from '@/hooks/use-pending-store-review';
-import { StoreReviewGateProvider } from '@/hooks/use-store-review-gate';
-
-import 'dayjs/locale/en';
-import 'dayjs/locale/ru';
-import 'dayjs/locale/zh';
-import 'dayjs/locale/es';
-import 'dayjs/locale/hi';
-import { AudioProvider } from '@/hooks/use-audio';
 
 export { ErrorBoundary } from 'expo-router';
 
-// Set initial dayjs locale
-dayjs.locale(i18n.language);
+export const unstable_settings = { initialRouteName: '(tabs)' };
 
-// Listen for language changes and update dayjs locale
-i18n.on('languageChanged', (lng) => {
-    dayjs.locale(lng);
-});
+void SplashScreen.preventAutoHideAsync();
 
-const navigationIntegration = Sentry.reactNavigationIntegration({
-    enableTimeToInitialDisplay: !isRunningInExpoGo(),
-});
-
-Sentry.init({
-    dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
-    debug: false,
-    tracesSampleRate: 0,
-    integrations: [navigationIntegration],
-    enableNativeFramesTracking: !isRunningInExpoGo(),
-});
-
-export const unstable_settings = {
-    initialRouteName: '(tabs)',
-};
-
-SplashScreen.preventAutoHideAsync();
-
-const App: FC = () => {
-    const { user } = useUser();
+function App() {
     const { options } = useScreen();
-
-    useHealthImporter(user ?? undefined);
-
-    useEffect(() => {
-        if (user) {
-            SplashScreen.hideAsync();
-        }
-    }, [user]);
-
-    if (!user) return null;
+    const { rt } = useUnistyles();
 
     return (
-        <SyncProvider>
-            <RunningWorkoutProvider>
-                <StoreReviewGateProvider>
-                    <PendingStoreReviewCoordinator />
-                    <BottomSheetModalProvider>
-                        <Stack
-                            screenOptions={{
-                                ...options,
-                                headerShown: false,
-                            }}
-                        >
-                            <Stack.Screen name="(tabs)" />
-                            <Stack.Screen name="workout" />
-                            <Stack.Screen name="settings" />
-                            <Stack.Screen
-                                name="editor"
-                                options={{
-                                    presentation: 'card',
-                                    animationTypeForReplace: 'pop',
-                                    cardOverlayEnabled: false,
-                                    animation: 'slide_from_bottom',
-                                }}
-                            />
-                            <Stack.Screen
-                                name="select"
-                                options={{
-                                    presentation: 'card',
-                                    animationTypeForReplace: 'pop',
-                                    cardOverlayEnabled: false,
-                                    animation: 'slide_from_bottom',
-                                }}
-                            />
-                            <Stack.Screen
-                                name="preview"
-                                options={{
-                                    presentation: 'card',
-                                    animationTypeForReplace: 'pop',
-                                    cardOverlayEnabled: false,
-                                    animation: 'slide_from_bottom',
-                                }}
-                            />
-                            <Stack.Screen
-                                name="guide"
-                                options={{
-                                    presentation: 'card',
-                                    animationTypeForReplace: 'pop',
-                                    cardOverlayEnabled: false,
-                                    animation: 'slide_from_bottom',
-                                }}
-                            />
-                            <Stack.Screen
-                                name="review"
-                                options={{
-                                    presentation: 'card',
-                                    animationTypeForReplace: 'pop',
-                                    cardOverlayEnabled: false,
-                                    animation: 'slide_from_bottom',
-                                }}
-                            />
-                            <Stack.Screen
-                                name="day"
-                                options={{
-                                    presentation: 'card',
-                                    animationTypeForReplace: 'pop',
-                                    cardOverlayEnabled: false,
-                                    animation: 'slide_from_bottom',
-                                }}
-                            />
-                            <Stack.Screen
-                                name="filter"
-                                options={{
-                                    presentation: 'card',
-                                    animationTypeForReplace: 'pop',
-                                    cardOverlayEnabled: false,
-                                    animation: 'slide_from_bottom',
-                                }}
-                            />
-                        </Stack>
-                        <Actions />
-                        <RestInput />
-                    </BottomSheetModalProvider>
-                </StoreReviewGateProvider>
-            </RunningWorkoutProvider>
-        </SyncProvider>
+        <BottomSheetModalProvider>
+            <StatusBar style={rt.themeName === 'dark' ? 'light' : 'dark'} />
+            <Stack screenOptions={{ ...options, headerShown: false }}>
+                <Stack.Screen name="(tabs)" />
+                <Stack.Screen name="settings" />
+            </Stack>
+        </BottomSheetModalProvider>
     );
-};
+}
 
-const RootLayout: FC = () => {
-    const { success: dbSuccess, error: dbError } = useMigrations(db, migrations);
-
-    useDrizzleStudio(process.env.NODE_ENV !== 'production' ? dbConnection : null);
-
+export default function RootLayout() {
     const [fontsLoaded, fontsError] = useFonts({
         InterRegular: require('../../assets/fonts/Inter-Regular.ttf'),
         InterMedium: require('../../assets/fonts/Inter-Medium.ttf'),
@@ -184,31 +45,18 @@ const RootLayout: FC = () => {
 
     useEffect(() => {
         if (fontsError) throw fontsError;
-        if (dbError) throw dbError;
-    }, [dbError, fontsError]);
+        if (fontsLoaded) void SplashScreen.hideAsync();
+    }, [fontsLoaded, fontsError]);
 
-    if (!dbSuccess || !fontsLoaded) {
-        return null;
-    }
+    if (!fontsLoaded) return null;
 
     return (
-        <GestureHandlerRootView>
+        <GestureHandlerRootView style={{ flex: 1 }}>
             <KeyboardProvider>
-                <QueryClientProvider client={queryClient}>
-                    <UserProvider>
-                        <AnalyticsProvider>
-                            <NotificationsProvider>
-                                <AnalyticsTracker />
-                                <AudioProvider>
-                                    <App />
-                                </AudioProvider>
-                            </NotificationsProvider>
-                        </AnalyticsProvider>
-                    </UserProvider>
-                </QueryClientProvider>
+                <Suspense fallback={null}>
+                    <App />
+                </Suspense>
             </KeyboardProvider>
         </GestureHandlerRootView>
     );
-};
-
-export default Sentry.wrap(RootLayout);
+}

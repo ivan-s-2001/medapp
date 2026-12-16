@@ -1,8 +1,8 @@
 {
     "ios": {
-        "CFBundleDisplayName": "Skulpt"
+        "CFBundleDisplayName": "MedApp"
     },
     "android": {
-        "app_name": "Skulpt"
+        "app_name": "MedApp"
     }
 }

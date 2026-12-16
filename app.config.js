@@ -1,10 +1,9 @@
 module.exports = {
-    name: process.env.APP_NAME || 'Skulpt',
-    version: process.env.APP_VERSION || '1.0',
-    owner: 'skulpt',
-    slug: 'skulpt',
+    name: 'MedApp',
+    version: process.env.APP_VERSION || '0.1.0',
+    slug: 'medapp',
+    scheme: 'medapp',
     orientation: 'portrait',
-    scheme: 'skulpt',
     userInterfaceStyle: 'automatic',
     newArchEnabled: true,
     experiments: {
@@ -13,14 +12,10 @@ module.exports = {
     },
     android: {
         versionCode: Number(process.env.APP_BUILD_NUMBER) || 1,
-        package: process.env.APP_BUNDLE_IDENTIFIER || '',
-        playStoreUrl: process.env.PLAY_STORE_URL,
+        package: process.env.APP_BUNDLE_IDENTIFIER || 'com.medapp.local',
         softwareKeyboardLayoutMode: 'pan',
-        adaptiveIcon: {
-            foregroundImage: './assets/images/adaptive-icon.png',
-            backgroundColor: '#a3e635',
-        },
-        permissions: [
+        allowBackup: false,
+        blockedPermissions: [
             'android.permission.health.WRITE_EXERCISE',
             'android.permission.health.READ_HEART_RATE',
             'android.permission.health.READ_ACTIVE_CALORIES_BURNED',
@@ -35,148 +30,18 @@ module.exports = {
         ],
     },
     ios: {
-        buildNumber: String(process.env.APP_BUILD_NUMBER) || '1',
-        appleTeamId: process.env.APP_APPLE_TEAM_ID || '',
-        bundleIdentifier: process.env.APP_BUNDLE_IDENTIFIER || '',
-        appStoreUrl: process.env.APP_STORE_URL,
-        supportsTablet: false,
-        config: {
-            usesNonExemptEncryption: false,
-        },
-        associatedDomains: ['applinks:skulpt.app', 'webcredentials:skulpt.app'],
-        infoPlist: {
-            CFBundleAllowMixedLocalizations: true,
-            UIBackgroundModes: ['audio', 'remote-notification'],
-            NSSupportsLiveActivities: true,
-            NSSupportsLiveActivitiesFrequentUpdates: true,
-        },
-        privacyManifests: {
-            NSPrivacyTracking: false,
-            NSPrivacyCollectedDataTypes: [
-                {
-                    NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeCoarseLocation',
-                    NSPrivacyCollectedDataTypeLinked: true,
-                    NSPrivacyCollectedDataTypeTracking: false,
-                    NSPrivacyCollectedDataTypePurposes: [
-                        'NSPrivacyCollectedDataTypePurposeAnalytics',
-                    ],
-                },
-                {
-                    NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeHealth',
-                    NSPrivacyCollectedDataTypeLinked: true,
-                    NSPrivacyCollectedDataTypeTracking: false,
-                    NSPrivacyCollectedDataTypePurposes: [
-                        'NSPrivacyCollectedDataTypePurposeAppFunctionality',
-                        'NSPrivacyCollectedDataTypePurposeAnalytics',
-                    ],
-                },
-                {
-                    NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeFitness',
-                    NSPrivacyCollectedDataTypeLinked: true,
-                    NSPrivacyCollectedDataTypeTracking: false,
-                    NSPrivacyCollectedDataTypePurposes: [
-                        'NSPrivacyCollectedDataTypePurposeAppFunctionality',
-                        'NSPrivacyCollectedDataTypePurposeAnalytics',
-                    ],
-                },
-                {
-                    NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeOtherUserContent',
-                    NSPrivacyCollectedDataTypeLinked: true,
-                    NSPrivacyCollectedDataTypeTracking: false,
-                    NSPrivacyCollectedDataTypePurposes: [
-                        'NSPrivacyCollectedDataTypePurposeAppFunctionality',
-                    ],
-                },
-                {
-                    NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeUserID',
-                    NSPrivacyCollectedDataTypeLinked: true,
-                    NSPrivacyCollectedDataTypeTracking: false,
-                    NSPrivacyCollectedDataTypePurposes: [
-                        'NSPrivacyCollectedDataTypePurposeAppFunctionality',
-                        'NSPrivacyCollectedDataTypePurposeAnalytics',
-                    ],
-                },
-                {
-                    NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeDeviceID',
-                    NSPrivacyCollectedDataTypeLinked: true,
-                    NSPrivacyCollectedDataTypeTracking: false,
-                    NSPrivacyCollectedDataTypePurposes: [
-                        'NSPrivacyCollectedDataTypePurposeAppFunctionality',
-                        'NSPrivacyCollectedDataTypePurposeAnalytics',
-                    ],
-                },
-                {
-                    NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeProductInteraction',
-                    NSPrivacyCollectedDataTypeLinked: true,
-                    NSPrivacyCollectedDataTypeTracking: false,
-                    NSPrivacyCollectedDataTypePurposes: [
-                        'NSPrivacyCollectedDataTypePurposeAnalytics',
-                    ],
-                },
-                {
-                    NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeCrashData',
-                    NSPrivacyCollectedDataTypeLinked: true,
-                    NSPrivacyCollectedDataTypeTracking: false,
-                    NSPrivacyCollectedDataTypePurposes: [
-                        'NSPrivacyCollectedDataTypePurposeAppFunctionality',
-                    ],
-                },
-                {
-                    NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypePerformanceData',
-                    NSPrivacyCollectedDataTypeLinked: true,
-                    NSPrivacyCollectedDataTypeTracking: false,
-                    NSPrivacyCollectedDataTypePurposes: [
-                        'NSPrivacyCollectedDataTypePurposeAppFunctionality',
-                    ],
-                },
-                {
-                    NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeOtherDiagnosticData',
-                    NSPrivacyCollectedDataTypeLinked: true,
-                    NSPrivacyCollectedDataTypeTracking: false,
-                    NSPrivacyCollectedDataTypePurposes: [
-                        'NSPrivacyCollectedDataTypePurposeAppFunctionality',
-                    ],
-                },
-                {
-                    NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeOtherDataTypes',
-                    NSPrivacyCollectedDataTypeLinked: true,
-                    NSPrivacyCollectedDataTypeTracking: false,
-                    NSPrivacyCollectedDataTypePurposes: [
-                        'NSPrivacyCollectedDataTypePurposeAppFunctionality',
-                        'NSPrivacyCollectedDataTypePurposeAnalytics',
-                    ],
-                },
-            ],
-        },
+        buildNumber: process.env.APP_BUILD_NUMBER || '1',
+        bundleIdentifier: process.env.APP_BUNDLE_IDENTIFIER || 'com.medapp.local',
+        supportsTablet: true,
     },
     locales: {
         en: './src/locale/translations/meta/en.json',
-        es: './src/locale/translations/meta/es.json',
-        hi: './src/locale/translations/meta/hi.json',
         ru: './src/locale/translations/meta/ru.json',
-        zh: './src/locale/translations/meta/zh.json',
     },
-    icon:
-        process.env.APP_VARIANT === 'development'
-            ? './assets/images/icon-dev.png'
-            : './assets/images/icon.png',
     plugins: [
-        'expo-sqlite',
-        'expo-audio',
+        ['expo-sqlite', { useSQLCipher: true }],
         'expo-asset',
-        'expo-mail-composer',
         'expo-image',
-        'expo-sharing',
-        'expo-status-bar',
-        '@bacons/apple-targets',
-        [
-            '@kingstinct/react-native-healthkit',
-            {
-                NSHealthShareUsageDescription: 'Skulpt reads your heart rate during workouts',
-                NSHealthUpdateUsageDescription: 'Skulpt saves your completed workouts to Health',
-            },
-        ],
-        'react-native-health-connect',
         [
             'react-native-edge-to-edge',
             {
@@ -197,34 +62,10 @@ module.exports = {
                 },
             },
         ],
-        [
-            'expo-router',
-            {
-                root: './src/routes',
-            },
-        ],
+        ['expo-router', { root: './src/routes' }],
         [
             'expo-localization',
-            {
-                supportedLocales: {
-                    ios: ['en', 'es', 'hi', 'ru', 'zh'],
-                    android: ['en', 'es', 'hi', 'ru', 'zh'],
-                },
-            },
-        ],
-        'expo-background-task',
-        [
-            'expo-notifications',
-            {
-                enableBackgroundRemoteNotifications: true,
-                sounds: ['./assets/sounds/timer_end.wav'],
-            },
-        ],
-        [
-            'react-native-permissions',
-            {
-                iosPermissions: ['Notifications'],
-            },
+            { supportedLocales: { ios: ['en', 'ru'], android: ['en', 'ru'] } },
         ],
         [
             'expo-font',
@@ -238,35 +79,7 @@ module.exports = {
                 ],
             },
         ],
-        [
-            'expo-splash-screen',
-            {
-                image: './assets/images/splash-icon.png',
-                imageWidth: 125,
-                resizeMode: 'contain',
-                backgroundColor: '#a3e635',
-            },
-        ],
-        [
-            '@sentry/react-native/expo',
-            {
-                project: process.env.APP_SENTRY_PROJECT || '',
-                organization: process.env.APP_SENTRY_ORGANIZATION || '',
-            },
-        ],
+        'expo-splash-screen',
     ],
-    runtimeVersion: {
-        policy: 'appVersion',
-    },
-    extra: {
-        appVariant: process.env.APP_VARIANT || process.env.EAS_BUILD_PROFILE || 'development',
-        buildProfile: process.env.EAS_BUILD_PROFILE || process.env.APP_VARIANT || 'development',
-        eas: {
-            projectId: process.env.APP_EAS_PROJECT_ID,
-        },
-    },
-    updates: {
-        url: `https://u.expo.dev/${process.env.APP_EAS_PROJECT_ID}`,
-        enableBsdiffPatchSupport: false,
-    },
+    updates: { enabled: false },
 };

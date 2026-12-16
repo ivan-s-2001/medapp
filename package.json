@@ -5,20 +5,14 @@
         "start": "expo start",
         "android": "expo run:android",
         "ios": "expo run:ios",
-        "db:generate": "bunx drizzle-kit generate",
         "lint": "bunx expo lint",
         "typecheck": "tsc --noEmit",
         "test": "jest",
         "test:ci": "jest --runInBand --silent",
-        "verify": "bun run lint && bun run typecheck && bun run test:ci",
+        "verify": "bun run lint && bun run typecheck && bun run test:ci && bun run test:storage",
         "prebuild:ios": "expo prebuild -p ios --clean",
         "prebuild:android": "expo prebuild -p android --clean",
-        "build:ios": "eas build --platform ios --profile development",
-        "build:android": "eas build --platform android --profile development",
-        "release:ios": "eas build --platform ios --profile production --clear-cache --auto-submit",
-        "release:android": "eas build --platform android --profile production --clear-cache --auto-submit",
-        "update:all": "eas update --channel production --environment production && npx sentry-expo-upload-sourcemaps dist",
-        "locale": "tsx ./scripts/translations.ts"
+        "test:storage": "bun run scripts/check-medical-storage.ts"
     },
     "jest": {
         "preset": "jest-expo",
@@ -44,6 +38,19 @@
                 "@sentry/react-native",
                 "react-native-reanimated",
                 "react-native-worklets"
+            ]
+        },
+        "autolinking": {
+            "exclude": [
+                "@kingstinct/react-native-healthkit",
+                "react-native-health-connect",
+                "@sentry/react-native",
+                "posthog-react-native",
+                "expo-audio",
+                "expo-background-task",
+                "expo-store-review",
+                "expo-mail-composer",
+                "expo-updates"
             ]
         }
     },

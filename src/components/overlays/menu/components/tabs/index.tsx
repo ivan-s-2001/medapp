@@ -1,26 +1,22 @@
-import React, { useCallback, useMemo, type FC } from 'react';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
-import { RelativePathString, router } from 'expo-router';
+import { router } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
-import { LucideIcon, House, Settings2, CircleGauge, ChartNoAxesColumn } from 'lucide-react-native';
+import { House, CalendarDays, FolderOpen, Pill } from 'lucide-react-native';
 
 import { Pressable } from '@/components/primitives/pressable';
 import { VStack } from '@/components/primitives/vstack';
 import { Box } from '@/components/primitives/box';
 import { Text } from '@/components/primitives/text';
 import { HStack } from '@/components/primitives/hstack';
-import { runInBackground } from '@/services/error-reporting';
 
-type TabsType = Omit<BottomTabBarProps, 'descriptors' | 'insets' | 'navigation'>;
-
-interface ItemType {
-    isFocused: boolean;
-    children: string;
-    onPress: () => void;
-    Icon: LucideIcon;
-}
+const items = [
+    { screen: 'index', title: 'today', href: '/', Icon: House },
+    { screen: 'calendar', title: 'calendar', href: '/calendar', Icon: CalendarDays },
+    { screen: 'records', title: 'records', href: '/records', Icon: FolderOpen },
+    { screen: 'treatment', title: 'treatment', href: '/treatment', Icon: Pill },
+] as const;
 
 const styles = StyleSheet.create((theme, rt) => ({
     tabsContainer: {
@@ -45,108 +41,54 @@ const styles = StyleSheet.create((theme, rt) => ({
         height: theme.space(5),
         width: theme.space(5),
     },
-    itemText: (isFocused: boolean) => ({
+    itemText: (focused: boolean) => ({
         color: theme.colors.typography,
-        opacity: isFocused ? 1 : 0.6,
+        opacity: focused ? 1 : 0.6,
     }),
 }));
 
-const Item: FC<ItemType> = ({ isFocused, onPress, children, Icon }) => {
+type TabsProps = Pick<BottomTabBarProps, 'state'>;
+
+export default function Tabs({ state }: TabsProps) {
     const { theme } = useUnistyles();
-    const { t } = useTranslation(['menu']);
-
-    return (
-        <Box style={styles.itemContainer}>
-            <Pressable
-                onPressIn={() => {
-                    runInBackground(
-                        () => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light),
-                        'Failed to trigger tab haptic feedback:',
-                    );
-                    onPress();
-                }}
-            >
-                <VStack style={styles.itemWrapper}>
-                    <Box style={styles.itemIconWrapper}>
-                        <Icon
-                            size={theme.space(5)}
-                            color={theme.colors.typography}
-                            opacity={isFocused ? 1 : 0.7}
-                        />
-                    </Box>
-                    <Box>
-                        <Text
-                            fontSize="xs"
-                            fontWeight={isFocused ? 'semibold' : 'medium'}
-                            style={styles.itemText(isFocused)}
-                        >
-                            {t(children, { ns: 'menu' })}
-                        </Text>
-                    </Box>
-                </VStack>
-            </Pressable>
-        </Box>
-    );
-};
-
-const Tabs: FC<TabsType> = ({ state }) => {
-    const menu = useMemo(() => {
-        const items = [
-            {
-                screen: 'index',
-                title: 'home.title',
-                icon: House,
-            },
-            {
-                screen: 'results',
-                title: 'results.title',
-                icon: ChartNoAxesColumn,
-            },
-            {
-                screen: 'exercises',
-                title: 'exercises.title',
-                icon: CircleGauge,
-            },
-            {
-                screen: 'settings',
-                title: 'settings.title',
-                icon: Settings2,
-            },
-        ];
-
-        return items;
-    }, []);
-
-    const isFocused = useCallback(
-        (name: string) => {
-            if (name === 'menu') {
-                return !menu.map((i) => i.screen).includes(state.routes[state.index].name);
-            }
-            return name === state.routes[state.index].name;
-        },
-        [state, menu],
-    );
+    const { t } = useTranslation('medical');
 
     return (
         <HStack style={styles.tabsContainer}>
-            {menu.map((item, index) => (
-                <Item
-                    key={index}
-                    onPress={() => {
-                        if (item.screen === 'index') {
-                            router.navigate(`/`);
-                        } else {
-                            router.navigate(`/${item.screen}` as RelativePathString);
-                        }
-                    }}
-                    isFocused={isFocused(item.screen)}
-                    Icon={item.icon}
-                >
-                    {item.title}
-                </Item>
-            ))}
+            {items.map(({ screen, title, href, Icon }) => {
+                const focused = state.routes[state.index].name === screen;
+                return (
+                    <Box key={screen} style={styles.itemContainer}>
+                        <Pressable
+                            accessibilityRole="tab"
+                            accessibilityState={{ selected: focused }}
+                            onPress={() => {
+                                void Haptics.impactAsync(
+                                    Haptics.ImpactFeedbackStyle.Light,
+                                ).catch(() => undefined);
+                                router.navigate(href);
+                            }}
+                        >
+                            <VStack style={styles.itemWrapper}>
+                                <Box style={styles.itemIconWrapper}>
+                                    <Icon
+                                        size={theme.space(5)}
+                                        color={theme.colors.typography}
+                                        opacity={focused ? 1 : 0.7}
+                                    />
+                                </Box>
+                                <Text
+                                    fontSize="xs"
+                                    fontWeight={focused ? 'semibold' : 'medium'}
+                                    style={styles.itemText(focused)}
+                                >
+                                    {t(title)}
+                                </Text>
+                            </VStack>
+                        </Pressable>
+                    </Box>
+                );
+            })}
         </HStack>
     );
-};
-
-export default Tabs;
+}
