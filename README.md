@@ -1,6 +1,6 @@
 # MedApp / Медкарта
 
-An offline-first personal medical record and treatment organizer. Derived from Skulpt under GPL-3.0; the original visual primitives, typography, theme, editor components and interaction patterns are preserved. No workout or fitness functionality.
+An offline-first personal medical record and treatment organizer. Derived from [Skulpt](https://github.com/skulptapp/skulpt) under GPL-3.0; the original visual primitives, typography, theme, editor components and interaction patterns are preserved. No workout or fitness functionality.
 
 ## Development status
 
@@ -16,4 +16,4 @@ bun run android
 
 A native development build is required. No account or hosted service is required for application functionality.
 
-See [implementation status](docs/MEDAPP_IMPLEMENTATION.md) and [design system](docs/DESIGN_SYSTEM.md). Original project license: [GPL-3.0](LICENSE).
+See [product specification v1.1](docs/PRODUCT_SPEC.md), [implementation status](docs/MEDAPP_IMPLEMENTATION.md) and [design system](docs/DESIGN_SYSTEM.md). Original project license: [GPL-3.0](LICENSE).

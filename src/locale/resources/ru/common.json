@@ -26,50 +26,6 @@
         "monday": "понедельник",
         "sunday": "воскресенье"
     },
-    "errors": {
-        "exercise": {
-            "name": {
-                "required": "Название упражнения обязательно"
-            },
-            "category": {
-                "required": "Выберите категорию"
-            },
-            "tracking": {
-                "required": "Выберите тип отслеживания"
-            },
-            "weightUnits": {
-                "required": "Выберите единицы веса"
-            },
-            "weightAssisted": {
-                "required": "Упражнение с поддержкой?"
-            },
-            "weightDoubleInStats": {
-                "required": "Удваивать вес в статистике?"
-            },
-            "timeOptions": {
-                "required": "Выберите настройки времени"
-            },
-            "timeHalfwayAlert": {
-                "required": "Уведомлять на середине времени?"
-            },
-            "distanceUnits": {
-                "required": "Выберите единицы расстояния"
-            },
-            "distanceActivityType": {
-                "required": "Выберите тип активности"
-            },
-            "distanceTrackAW": {
-                "required": "Отслеживать с Apple Watch?"
-            },
-            "primaryMuscleGroups": {
-                "invalidSelection": "Основные мышцы не могут содержать дубликаты или одновременно родительскую и дочернюю группы"
-            },
-            "secondaryMuscleGroups": {
-                "invalidSelection": "Дополнительные мышцы не могут содержать дубликаты или одновременно родительскую и дочернюю группы",
-                "overlapPrimary": "Дополнительные мышцы не могут пересекаться с основными"
-            }
-        }
-    },
     "placeholder": {
         "search": "Поиск"
     },

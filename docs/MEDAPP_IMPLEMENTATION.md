@@ -1,25 +1,37 @@
-# MedApp — foundation (design specification v1.1)
+# MedApp — implementation status
 
-Status: initial implementation slice, not a medical-data-ready application.
+Authoritative requirements: [PRODUCT_SPEC.md](PRODUCT_SPEC.md), v1.1. Use its P0–P8 numbering; this status report does not replace those requirements.
 
-## Fixed scope
-Four tabs: Сегодня, Календарь, Медкарта, Лечение. Document-first archive (import original PDF/photo and optionally attach metadata, visit, doctor, facility, notes and orders). Group one archive by date, doctor, visit, specialty, organization or collection. Treatment editor uses compact parameter rows and focused editors, not a large form. No fitness functionality, server, mandatory account or network telemetry. Local encrypted backups and QR pairing for direct encrypted transfer. No ongoing synchronization or automatic merge in first release.
+## Current development branch
 
-## Current inherited state
-The main branch contains Skulpt routes, workout schemas and providers. The local-only mode disables provider sync but does not establish a network-silent product. Existing root layout initializes Sentry, analytics, health importer, workout and sync providers. Existing database module opens skulpt.db and disables foreign keys. These are blockers to storing real medical records. No app UI or inherited database changed in this slice.
+Baseline: Skulpt-derived MedApp main at 538363e70d8cf5a9832eddf4e9d06a6e931446cb. The isolated schedule core was added at 9d4da7aa428f041a5fa7a894371de69158d7f645. The medical-only shell and source cleanup were added at 7a2a75b47f32e9a8c59a174fc0047cb61af31c13.
 
-## Implemented code
-src/medical/schedule contains a dependency-free schedule expansion core. Uses explicit civil date, local wall-clock slot, per-slot decimal quantity, course duration in days/months, annual periods, day intervals, selected weekdays, explicit dates, cycles, phases and version validity. Planned occurrences have stable IDs within an immutable version. The engine is deliberately independent of Expo, database, UI and notifications. It returns no required occurrences for as-needed or unscheduled instructions. It rejects course overlap in the expanded window; application-level validation must additionally preview the complete relevant horizon before activation.
+The branch now contains four medical tabs (Today, Calendar, Medical record, Treatment), a month/day selector, secondary settings with persistent light/dark choice, and empty states without fake medical data. Medical CRUD is intentionally unavailable until P1 security/storage is verified. Calendar is not yet connected to the engine. There is no workout or exercise route, fitness database, legacy migration, sync provider, analytics provider, hosted crash initialization, watch target or workout widget in the new source tree.
 
-Technical choices requiring UX verification: end dates exclusive internally; monthly durations clamp to destination month-end; annual February 29 starts skip non-leap years; phase gaps mean breaks; day interval resets at phase/course start. No time zone conversion, hourly interval engine, exceptions, actual execution, reminder delivery, or persistence yet. Do not silently substitute this subset for the full v1.1 scheduling requirement.
+Retained generic Skulpt components: primitives, themes and tokens, fonts, buttons, form fields, sheets, separators, metric grid, menu shell and editor components. Date fields use OS time format; store-review hooks were removed from reusable fields. The generic editor is not yet wired to medical entities. See DESIGN_SYSTEM.md. The original source is credited in README.
 
-## Dependencies and acceptance gates
-- P0: commit full agreed specification v1.1, audit inherited components, routes, dependencies, licenses, privacy and native build configuration.
-- P1/P2: remove product-specific workout/network providers, preserve theme and components; separate app ID and database; validate encrypted storage, foreign keys, migrations and device keys. No real medical input before security gate.
-- P3/P4: four tabs; document import with staging, original preservation, metadata, visit card, canonical links and search/grouping; test offline.
-- P5/P6: order editor with independent slots, periods, phases and preview; integrate schedule engine after extending validation, exceptions, hourly/event-relative rules and revision/fact model. Explicitly confirm unclear or unsupported schedules instead of inventing defaults.
-- P7: Today and Calendar use same planned occurrences and execution facts. Notification adapter handles permissions, reconciliation, time zone and reboot; physical-device checks.
-- P8: versioned authenticated encrypted archive, staged atomic restore, rollback, QR ephemeral authenticated local pairing and transport; test interrupted transfer, corrupted file, wrong key and incompatible version.
-- P9/P10: profile, reports and export; accessibility, visual parity, Android/iOS builds, offline/privacy/security and migration QA.
+Native configuration removes Skulpt IDs, health permissions, hosted service plugins and OTA update URL. A temporary package ID com.medapp.local and the MedApp name are development defaults, not approved branding. RU/EN resources are the initial localization scope. The native dependency list and bun.lock still include unused inherited packages pending verified regeneration; autolinking exclusions are configured as an intermediate safeguard, not proof of a clean native binary.
 
-This document is a technical status summary, not a replacement for the complete product specification v1.1. Tests included in this slice are synthetic scheduling cases, not medical advice.
+## Implemented scheduling subset
+
+src/medical/schedule contains a dependency-free schedule expansion core: explicit civil dates, wall-clock slots, per-slot decimal quantity, course duration in days/months, annual periods, day intervals, selected weekdays, explicit dates, cycles, phases and version validity. Planned occurrences have stable IDs within an immutable version. It produces no obligatory occurrences for as-needed or unscheduled instructions. It rejects course overlap in the expanded window; application-level validation must additionally preview the complete relevant horizon before activation.
+
+Open choices: month-end clamping, February 29 anniversaries skipped in non-leap years, phase gaps treated as breaks, interval reset at course/phase start. No time zone conversion, hourly intervals, event-relative conditions, exceptions, execution history, notifications or persistence yet.
+
+## Stage gates (same IDs as PRODUCT_SPEC)
+
+| Phase | Current state | Remaining gate |
+| --- | --- | --- |
+| P0 | In progress | Product spec committed; component API audit partial. Native prototypes for SQLCipher/key storage, PDF, reminders and local QR transfer, dependency/license audit and threat model outstanding. |
+| P1 | In progress (UI shell only) | Verified clean builds, secure medical database, file staging, encrypted archive, basic restore, migrations, tests and native backup controls. |
+| P2 | Not started | Archive events, documents, import/scan, viewing, doctor/facility relationships, search and grouping. |
+| P3 | Pure domain subset only | Orders/revisions/regimens, compact editors and execution facts linked to shared Today/Treatment data. |
+| P4 | Pure domain subset only | Full schedule grammar, validation, exceptions and calendar integration. |
+| P5 | Not started | Local notifications and physical-device reliability. |
+| P6 | Not started | Medical profile, reports, encrypted archive restore and QR transport using the P1 format. |
+| P7 | Not started | Release QA, privacy, security, migration, accessibility, visual parity, licensing and device builds. |
+| P8 | Deferred | Optional extensions only with approval. |
+
+## Verification status
+
+No native build, device test, or passing full CI has been confirmed in this session. Nine synthetic engine tests and source-boundary tests are included, but not proof of a passing run. Do not merge or publish as a usable medical record before the stage gates are met. Do not enter real medical data.

@@ -26,50 +26,6 @@
         "monday": "monday",
         "sunday": "sunday"
     },
-    "errors": {
-        "exercise": {
-            "name": {
-                "required": "Exercise name is required"
-            },
-            "category": {
-                "required": "Select a category"
-            },
-            "tracking": {
-                "required": "Select tracking type"
-            },
-            "weightUnits": {
-                "required": "Select weight units"
-            },
-            "weightAssisted": {
-                "required": "Is this an assisted exercise?"
-            },
-            "weightDoubleInStats": {
-                "required": "Double weight in stats?"
-            },
-            "timeOptions": {
-                "required": "Select time options"
-            },
-            "timeHalfwayAlert": {
-                "required": "Alert at halfway point?"
-            },
-            "distanceUnits": {
-                "required": "Select distance units"
-            },
-            "distanceActivityType": {
-                "required": "Select activity type"
-            },
-            "distanceTrackAW": {
-                "required": "Track with Apple Watch?"
-            },
-            "primaryMuscleGroups": {
-                "invalidSelection": "Primary muscles cannot include duplicates or overlapping parent and child groups"
-            },
-            "secondaryMuscleGroups": {
-                "invalidSelection": "Secondary muscles cannot include duplicates or overlapping parent and child groups",
-                "overlapPrimary": "Secondary muscles cannot overlap with primary muscles"
-            }
-        }
-    },
     "placeholder": {
         "search": "Search"
     },
