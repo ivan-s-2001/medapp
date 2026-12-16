@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert';
 
 import { INITIAL_SCHEMA } from '../src/medical/storage/schema';
 import { ArchiveRepository } from '../src/medical/archive/repository';
-import type { SqlConnection } from '../src/medical/storage/connection';
+import type { SqlConnection, SqlValue } from '../src/medical/storage/connection';
 import type { MedicalEvent } from '../src/medical/archive/types';
 
 // This is a synthetic in-memory relational test, NOT evidence of encryption.
@@ -15,9 +15,9 @@ const db: SqlConnection = {
     exec: async (sql) => {
         raw.exec(sql);
     },
-    first: async <T>(sql: string, params = []) =>
+    first: async <T>(sql: string, params: SqlValue[] = []) =>
         (raw.query(sql).get(...params) as T | null) ?? null,
-    all: async <T>(sql: string, params = []) => raw.query(sql).all(...params) as T[],
+    all: async <T>(sql: string, params: SqlValue[] = []) => raw.query(sql).all(...params) as T[],
     run: async (sql, params = []) => {
         raw.query(sql).run(...params);
     },

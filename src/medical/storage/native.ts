@@ -1,7 +1,7 @@
 import { openDatabaseAsync } from 'expo-sqlite';
 
 import { openProtectedConnection } from './connection';
-import type { DatabaseKeyProvider, SqlConnection } from './connection';
+import type { DatabaseKeyProvider, SqlConnection, SqlValue } from './connection';
 
 export const MEDICAL_DATABASE_NAME = 'medapp.db';
 
@@ -15,8 +15,8 @@ export function openMedicalDatabase(keys: DatabaseKeyProvider): Promise<SqlConne
         const db = await openDatabaseAsync(MEDICAL_DATABASE_NAME, { useNewConnection: true });
         return {
             exec: (sql) => db.execAsync(sql),
-            first: (sql, params = []) => db.getFirstAsync(sql, params),
-            all: (sql, params = []) => db.getAllAsync(sql, params),
+            first: <T>(sql: string, params: SqlValue[] = []) => db.getFirstAsync<T>(sql, params),
+            all: <T>(sql: string, params: SqlValue[] = []) => db.getAllAsync<T>(sql, params),
             run: async (sql, params = []) => {
                 await db.runAsync(sql, params);
             },
