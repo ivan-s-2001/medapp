@@ -26,3 +26,7 @@ Expo SQLite: https://docs.expo.dev/versions/latest/sdk/sqlite/
 Expo SecureStore: https://docs.expo.dev/versions/latest/sdk/securestore/
 
 Confirm behavior against the actual installed SDK 57 before activating the storage layer.
+
+## Key provisioning and session lifecycle slice
+
+Added platform-independent KeyVault contract and MedicalKeyProvider with explicit initialization, recovery-required handling for missing keys on existing databases, coalescing of concurrent requests and read-back verification. A native adapter must implement protected create-only writes, reliable file presence checks including sidecars and CSPRNG; no fallback is permitted. Added MedicalSession to serialize database work and revoke access when locking, including queued jobs and pending unlock. A running transaction may finish before close; callers must discard cached data on lock. The session is not mounted in UI and does not yet implement platform authentication, app-state events or screen protection. Mock tests do not establish native security. No real data entry enabled.
