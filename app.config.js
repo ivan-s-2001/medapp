@@ -39,7 +39,7 @@ module.exports = {
         ru: './src/locale/translations/meta/ru.json',
     },
     plugins: [
-        'expo-sqlite',
+        ['expo-sqlite', { useSQLCipher: true }],
         'expo-asset',
         'expo-image',
         [

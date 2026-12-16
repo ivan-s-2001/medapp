@@ -12,6 +12,10 @@ Retained generic Skulpt components: primitives, themes and tokens, fonts, button
 
 Native configuration removes Skulpt IDs, health permissions, hosted service plugins and OTA update URL. A temporary package ID com.medapp.local and the MedApp name are development defaults, not approved branding. RU/EN resources are the initial localization scope. The native dependency list and bun.lock still include unused inherited packages pending verified regeneration; autolinking exclusions are configured as an intermediate safeguard, not proof of a clean native binary.
 
+## P1 storage slice
+
+Added independent archive schema v1, profile-scoped relationships, SQLCipher native configuration, fail-closed connection bootstrap, initial archive repository and synthetic storage checks. See [STORAGE.md](STORAGE.md). No root integration, key provisioning, encrypted file IO, backup/restore or device verification yet. The gate remains closed.
+
 ## Implemented scheduling subset
 
 src/medical/schedule contains a dependency-free schedule expansion core: explicit civil dates, wall-clock slots, per-slot decimal quantity, course duration in days/months, annual periods, day intervals, selected weekdays, explicit dates, cycles, phases and version validity. Planned occurrences have stable IDs within an immutable version. It produces no obligatory occurrences for as-needed or unscheduled instructions. It rejects course overlap in the expanded window; application-level validation must additionally preview the complete relevant horizon before activation.
@@ -23,7 +27,7 @@ Open choices: month-end clamping, February 29 anniversaries skipped in non-leap 
 | Phase | Current state | Remaining gate |
 | --- | --- | --- |
 | P0 | In progress | Product spec committed; component API audit partial. Native prototypes for SQLCipher/key storage, PDF, reminders and local QR transfer, dependency/license audit and threat model outstanding. |
-| P1 | In progress (UI shell only) | Verified clean builds, secure medical database, file staging, encrypted archive, basic restore, migrations, tests and native backup controls. |
+| P1 | In progress (UI shell and archive storage foundation) | Verified clean builds, native secure key provider and lock lifecycle, cipher tests, file staging, encrypted archive, basic restore, migration checks and native backup controls. |
 | P2 | Not started | Archive events, documents, import/scan, viewing, doctor/facility relationships, search and grouping. |
 | P3 | Pure domain subset only | Orders/revisions/regimens, compact editors and execution facts linked to shared Today/Treatment data. |
 | P4 | Pure domain subset only | Full schedule grammar, validation, exceptions and calendar integration. |

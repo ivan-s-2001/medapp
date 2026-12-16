@@ -14,4 +14,4 @@ Development gates: follow P0–P8 in docs/PRODUCT_SPEC.md, including the early s
 
 Use bun run lint, bun run typecheck and bun run test:ci. Native storage, alarms, permission handling, PDF and local transfer additionally require real-device testing. Do not disable tests to pass CI.
 
-Read docs/PRODUCT_SPEC.md (v1.1) before implementing any feature. Its requirements and stage IDs are authoritative. See docs/DESIGN_SYSTEM.md for component reuse and docs/MEDAPP_IMPLEMENTATION.md for the current technical status. Preserve existing components rather than introducing a second design system.
+Read docs/PRODUCT_SPEC.md (v1.1) before implementing any feature. Its requirements and stage IDs are authoritative. See docs/DESIGN_SYSTEM.md for component reuse, docs/STORAGE.md for the P1 security gate, and docs/MEDAPP_IMPLEMENTATION.md for the current technical status. Preserve existing components rather than introducing a second design system.

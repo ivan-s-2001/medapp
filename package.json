@@ -9,9 +9,10 @@
         "typecheck": "tsc --noEmit",
         "test": "jest",
         "test:ci": "jest --runInBand --silent",
-        "verify": "bun run lint && bun run typecheck && bun run test:ci",
+        "verify": "bun run lint && bun run typecheck && bun run test:ci && bun run test:storage",
         "prebuild:ios": "expo prebuild -p ios --clean",
-        "prebuild:android": "expo prebuild -p android --clean"
+        "prebuild:android": "expo prebuild -p android --clean",
+        "test:storage": "bun run scripts/check-medical-storage.ts"
     },
     "jest": {
         "preset": "jest-expo",

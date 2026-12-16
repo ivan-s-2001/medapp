@@ -42,3 +42,6 @@ jobs:
 
             - name: Run tests
               run: bun run test:ci
+
+            - name: Check medical relational storage
+              run: bun run test:storage
