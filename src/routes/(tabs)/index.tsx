@@ -1,10 +1,5 @@
-import { useAnalyticsScreen } from '@/hooks/use-analytics-screen';
-import HomeScreen from '@/screens/home';
+import { MedicalScreen } from '@/screens/medical';
 
-const HomeRoute = () => {
-    useAnalyticsScreen('home');
-
-    return <HomeScreen />;
-};
-
-export default HomeRoute;
+export default function Route() {
+    return <MedicalScreen kind="today" />;
+}

@@ -18,7 +18,7 @@ import { HStack } from '@/components/primitives/hstack';
 import { Box, BoxProps } from '@/components/primitives/box';
 import { Text } from '@/components/primitives/text';
 import { Pressable } from '@/components/primitives/pressable';
-import { useUser } from '@/hooks/use-user';
+import { useCalendars } from 'expo-localization';
 
 import { Error } from '../components';
 
@@ -85,7 +85,7 @@ export function Datetime<T extends FieldValues, TName extends FieldPath<T>>({
 }: DatetimeProps<T, TName>) {
     const { theme, rt } = useUnistyles();
     const { t, i18n } = useTranslation(['common']);
-    const { user } = useUser();
+    const is24Hour = useCalendars()[0]?.uses24hourClock ?? true;
 
     const {
         field: { onChange, value },
@@ -107,9 +107,9 @@ export function Datetime<T extends FieldValues, TName extends FieldPath<T>>({
             pickerValue.toLocaleTimeString(i18n.language, {
                 hour: '2-digit',
                 minute: '2-digit',
-                hour12: user?.timeFormat === '12h',
+                hour12: !is24Hour,
             }),
-        [i18n.language, pickerValue, user?.timeFormat],
+        [i18n.language, pickerValue, is24Hour],
     );
 
     const mergeDate = (base: Date, selectedDate: Date) => {
@@ -202,7 +202,7 @@ export function Datetime<T extends FieldValues, TName extends FieldPath<T>>({
                                     }
                                     is24Hour={
                                         androidPickerMode === 'time'
-                                            ? user?.timeFormat === '24h'
+                                            ? is24Hour
                                             : undefined
                                     }
                                     onChange={
@@ -236,7 +236,7 @@ export function Datetime<T extends FieldValues, TName extends FieldPath<T>>({
                             mode="time"
                             locale={i18n.language}
                             display="default"
-                            is24Hour={user?.timeFormat === '24h'}
+                            is24Hour={is24Hour}
                             onChange={handleTimeChange}
                             themeVariant={rt.themeName}
                             textColor={theme.colors.typography}

@@ -1,30 +1,8 @@
 import dayjs from 'dayjs';
-import duration from 'dayjs/plugin/duration';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
-import i18n from '@/locale/i18n';
 import { toInt } from './values';
 
-dayjs.extend(duration);
 dayjs.extend(localizedFormat);
-
-export const formatWorkoutDuration = (value: number): string => {
-    // Detect unit heuristically: treat large values as milliseconds
-    // Workouts rarely exceed 27 hours; anything above 100k likely ms
-    const unit: 'milliseconds' | 'seconds' = value > 100000 ? 'milliseconds' : 'seconds';
-    const d = dayjs.duration(value, unit);
-
-    const totalHours = Math.floor(d.asHours());
-    const minutes = d.minutes();
-    const seconds = d.seconds();
-
-    if (totalHours > 0) {
-        return `${totalHours} ${i18n.t('durations.hr', { ns: 'common' })} ${minutes} ${i18n.t('durations.min', { ns: 'common' })}`;
-    }
-    if (minutes > 0) {
-        return `${minutes} ${i18n.t('durations.min', { ns: 'common' })} ${seconds} ${i18n.t('durations.sec', { ns: 'common' })}`;
-    }
-    return `${seconds} ${i18n.t('durations.sec', { ns: 'common' })}`;
-};
 
 /**
  * Like formatClockSeconds, but doesn't left-pad the first segment.

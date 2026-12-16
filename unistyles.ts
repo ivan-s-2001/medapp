@@ -260,7 +260,7 @@ StyleSheet.configure({
     settings: {
         adaptiveThemes: false,
         initialTheme: () => {
-            const theme = storage.getString('user.theme');
+            const theme = storage.getString('medapp.theme');
 
             if (!theme) {
                 return 'dark';
